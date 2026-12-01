@@ -27,6 +27,9 @@ def raise_bet(InHandPlayers:list, player_index:int, raise_amount:int, current_be
         InHandPlayers[player_index].current_bet+=InHandPlayers[player_index].player.stack
         InHandPlayers[player_index].player.stack=0
         InHandPlayers[player_index].IsAllIn=True
+    for i in range(len(InHandPlayers)):
+        if InHandPlayers[i].has_acted==True and InHandPlayers[i].IsFolded==False and InHandPlayers[i].IsAllIn==False:
+            InHandPlayers[i].has_acted=False
 
 def check(InHandPlayers:list, player_index:int):
     InHandPlayers[player_index].has_acted=True

@@ -1,5 +1,4 @@
 import random
-from tkinter import *
 
 def shuffle():
     suits = ["diamonds", "clubs", "hearts", "spades"]
@@ -7,11 +6,11 @@ def shuffle():
 	# 11 = Jack, 12=Queen, 13=King, 14 = Ace
     deck=[]
 
-    for suits in suits:
+    for suit in suits:
         for value in values:
-            deck.append(f'{value}_of_{suits}')
+            deck.append(f'{value}_of_{suit}')
 
-    deck=random.shuffle(deck)
+    random.shuffle(deck)
     return deck
 
 
