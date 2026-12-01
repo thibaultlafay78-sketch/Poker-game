@@ -138,3 +138,25 @@ def change_state_of_game(InHandPlayers:list, Game:GameState):
     elif Game.state=="river":
         Game.state="showdown"
 
+
+def main():
+    player_number=4
+    player_stack=[1000, 1000, 1000, 1000]
+    stakes=[10, 20]
+    max_hands=1000
+    Game=start_game(player_number, player_stack, stakes)
+    hand_count=0
+    while hand_count<max_hands and sum(p.player.stack>0 for p in Game.players)>1:
+        InHandPlayers=start_hand(Game.players, Game)
+        while sum(p.player.stack>0 for p in Game.players)>1:
+            betting_round(InHandPlayers, Game)
+            change_state_of_game(InHandPlayers, Game)
+            if Game.state=="showdown":
+                break
+        hand_count+=1
+        Game.pot=0
+        Game.community_cards=[]
+        Game.state="pre-flop"
+        Game.button=(Game.button+1)%len(Game.players)
+        Game.current_bet=0
+
